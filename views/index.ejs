@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes</title>
+    <link rel="stylesheet" href=" /styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>My Book Notes</h1>
+        <div>
+            <a href="/?sort=date_read">Sort By Date</a>
+            <a href="/?sort=rating">Sort By Rating</a>
+            <a href="/?sort=title">Sort By Title</a>
+        </div>
+        <a href="/add">+ Add Book</a>
+    </header>
+
+    <main>
+        <% books.forEach(book => { %>
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" alt="<%= book.title %>">
+                <div class="book-info">
+                    <h2><%= book.title %></h2>
+                    <p><%= book.author %></p>
+                    <p>Rating: <%= book.rating %></p>
+                    <p><%= book.notes %></p>
+                    <p><%= book.date_read %></p>
+                    <div class="book-actions">
+                        <a href="/edit/<%= book.id %>">Edit</a>
+                        <form action="/delete/<%= book.id %>" method="POST">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </main>
+    
+</body>
+</html>
